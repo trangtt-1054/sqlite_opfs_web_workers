@@ -1,0 +1,24 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "headless": false,
+      "args": ["--window-size=1280,900"]
+    },
+    "contextOptions": {
+      "viewport": { "width": 1280, "height": 800 },
+      "recordVideo": {
+        "dir": "recordings",
+        "size": { "width": 1280, "height": 800 }
+      }
+    }
+  },
+  "outputDir": "recordings",
+  "saveSession": true,
+  "capabilities": ["vision"],
+  "network": {
+    "allowedOrigins": ["http://localhost:*", "http://127.0.0.1:*"]
+  },
+  "timeouts": { "idle": 0 }
+}

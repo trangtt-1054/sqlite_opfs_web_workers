@@ -1,0 +1,46 @@
+{
+  "name": "nightwatch",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A procedurally generated noir murder mystery you solve with SQL. SQLite + OPFS + Web Workers, no server.",
+  "scripts": {
+    "dev": "vite",
+    "precinct": "y-websocket",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run test:case && npm run test:wasm && npm run test:precinct && npm run test:ui",
+    "test:case": "node --no-warnings test/case.test.ts",
+    "test:wasm": "node --no-warnings test/bureau.test.ts",
+    "test:precinct": "node --no-warnings test/precinct.test.ts",
+    "test:sweep": "node --no-warnings test/sweep.ts 400",
+    "test:ui": "node --no-warnings --import ./test/ui/register.mjs test/ui.test.ts",
+    "test:multitab": "node --no-warnings test/multitab.ts",
+    "test:browser": "node --no-warnings test/precinct-browser.ts",
+    "rec:mp4": "command -v ffmpeg >/dev/null || { echo \"needs ffmpeg on PATH: brew install ffmpeg\"; exit 1; }; for f in recordings/*.webm; do ffmpeg -y -i \"$f\" -c:v libx264 -pix_fmt yuv420p -crf 20 \"${f%.webm}.mp4\"; done"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-sql": "^6.9.1",
+    "@codemirror/state": "^6.7.5",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.43.12",
+    "@sqlite.org/sqlite-wasm": "^3.53.4-build1",
+    "codemirror": "^6.0.2",
+    "comlink": "^4.4.2",
+    "y-codemirror.next": "^0.3.6",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "^3.1.0",
+    "yjs": "^13.6.32"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.81",
+    "@types/node": "^22.20.3",
+    "@types/ws": "^8.18.1",
+    "@y/websocket-server": "0.1.1",
+    "happy-dom": "^20.14.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.14",
+    "ws": "^8.21.3"
+  }
+}
